@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link In Bio | App Style</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* =========================================
+           CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-hover: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-sub: rgba(255, 255, 255, 0.6);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.3);
+            
+            /* Brand Colors */
+            --color-google: #4285F4;
+            --color-play: #00d664;
+            --color-whatsapp: #25D366;
+            --color-telegram: #0088cc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            color: var(--text-main);
+        }
+
+        /* =========================================
+           MAIN APP CONTAINER
+           ========================================= */
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 35px;
+            border: var(--glass-border);
+            box-shadow: var(--shadow-soft);
+            padding: 40px 25px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Decorative Background Blobs */
+        .glow {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.5;
+        }
+        .glow-1 { top: -20px; left: -20px; background: #8e44ad; }
+        .glow-2 { bottom: -20px; right: -20px; background: #2980b9; }
+
+        /* =========================================
+           HEADER SECTION
+           ========================================= */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .profile-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+        }
+
+        .profile-icon {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #4b6cb7, #182848);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #2ecc71;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border: 2px solid #203a43;
+        }
+
+        .user-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .user-role {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 300;
+        }
+
+        /* =========================================
+           LINKS / CARDS SECTION
+           ========================================= */
+        .links-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: var(--card-hover);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        /* Icon Styling */
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-right: 18px;
+            flex-shrink: 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Icon Colors */
+        .icon-google { color: var(--color-google); background: rgba(66, 133, 244, 0.15); }
+        .icon-play { color: var(--color-play); background: rgba(0, 214, 100, 0.15); }
+        .icon-whatsapp { color: var(--color-whatsapp); background: rgba(37, 211, 102, 0.15); }
+        .icon-telegram { color: var(--color-telegram); background: rgba(0, 136, 204, 0.15); }
+
+        /* Text Styling */
+        .card-content {
+            flex-grow: 1;
+        }
+
+        .card-title {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .card-sub {
+            color: var(--text-sub);
+            font-size: 0.75rem;
+        }
+
+        /* Arrow */
+        .arrow {
+            color: rgba(255,255,255,0.3);
+            font-size: 14px;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* =========================================
+           ANIMATIONS
+           ========================================= */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 360px) {
+            .app-container { padding: 30px 15px; }
+            .card { padding: 14px 15px; }
+            .user-name { font-size: 1.2rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Background Effects -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="profile-container">
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="verified-badge">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <h1 class="user-name" id="display-name">Loading...</h1>
+            <p class="user-role">App Developer & Community Manager</p>
+        </header>
+
+        <!-- Main Links -->
+        <div class="links-wrapper">
+
+            <!-- 1. Google Group -->
+            <a href="#" class="card" id="link-google-group" target="_blank">
+                <div class="icon-box icon-google">
+                    <i class="fa-brands fa-google"></i>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Join Our Google Group</span>
+                    <span class="card-sub">Community Access</span>
+                </div>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+            <!-- 2. Android App -->
+            <a href="#" class="card" id="link-play-store" target="_blank">
+                <div class="icon-box icon-play">
+                    <i class="fa-brands fa-google-play"></i>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Test Android Application</span>
+                    <span class="card-sub">Download on Play Store</span>
+                </div>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+            <!-- 3. WhatsApp Channel 1 -->
+            <a href="#" class="card" id="link-whatsapp-1" target="_blank">
+                <div class="icon-box icon-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Join WhatsApp Channel 1</span>
+                    <span class="card-sub">Official Updates</span>
+                </div>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+            <!-- 4. WhatsApp Channel 2 -->
+            <a href="#" class="card" id="link-whatsapp-2" target="_blank">
+                <div class="icon-box icon-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Join WhatsApp Channel 2</span>
+                    <span class="card-sub">Bonus Content</span>
+                </div>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+            <!-- 5. Telegram -->
+            <a href="#" class="card" id="link-telegram" target="_blank">
+                <div class="icon-box icon-telegram">
+                    <i class="fa-brands fa-telegram"></i>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Join Telegram Channel</span>
+                    <span class="card-sub">Group Discussion</span>
+                </div>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            &copy; <span id="year"></span> All Rights Reserved
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* ============================================================
+           ⚙️ CONFIGURATION ZONE
+           Edit the values below to update the website instantly.
+           ============================================================ */
+        
+        const CONFIG = {
+            OWNER_NAME: "Anas Rahmani",
+            
+            GOOGLE_GROUP_LINK: "https://groups.google.com/u/1/g/anasrahmani",
+            
+            PLAY_STORE_LINK: "https://play.google.com/store/apps/details?id=com.app.qrgeneratoranas&pli=1",
+            
+            WHATSAPP_CHANNEL_1: "https://whatsapp.com/channel/0029Vayr0gA5Ui2f8QjMYl39",
+            
+            WHATSAPP_CHANNEL_2: "https://whatsapp.com/channel/0029Vb6LOsu30LKHJC1mGA0k",
+            
+            TELEGRAM_CHANNEL_LINK: "https://t.me/testersgooglegroups"
+        };
+
+        /* ============================================================
+           🚫 SYSTEM CODE (Do not edit unless you know JS)
+           ============================================================ */
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Set Owner Name
+            const nameEl = document.getElementById("display-name");
+            if (nameEl) nameEl.textContent = CONFIG.OWNER_NAME;
+
+            // 2. Set Links
+            const links = [
+                { id: "link-google-group", url: CONFIG.GOOGLE_GROUP_LINK },
+                { id: "link-play-store",   url: CONFIG.PLAY_STORE_LINK },
+                { id: "link-whatsapp-1",   url: CONFIG.WHATSAPP_CHANNEL_1 },
+                { id: "link-whatsapp-2",   url: CONFIG.WHATSAPP_CHANNEL_2 },
+                { id: "link-telegram",     url: CONFIG.TELEGRAM_CHANNEL_LINK }
+            ];
+
+            links.forEach(item => {
+                const el = document.getElementById(item.id);
+                if (el) el.href = item.url;
+            });
+
+            // 3. Set Year
+            document.getElementById("year").textContent = new Date().getFullYear();
+
+            // 4. Staggered Animation for Cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 + (index * 100));
+            });
+        });
+    </script>
+</body>
+</html>
